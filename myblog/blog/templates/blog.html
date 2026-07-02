@@ -1,0 +1,45 @@
+{% extends 'layout.html' %}
+{% load static %}
+
+
+
+{% block main %}
+
+{% static 'assets/img/post-bg.jpg' as blog_bg %}
+{% include 'includes/banner.html' with banner_title='Blog' banner_description='Bolg sehifesine xosh geldiniz' banner_image=blog_bg %}
+
+<!-- Main Content-->
+        <div class="container px-4 px-lg-5">
+            <div class="row gx-4 gx-lg-5 justify-content-center">
+                <div class="col-md-10 col-lg-8 col-xl-7">
+                    <!-- Post preview-->
+                     {% for article in articles %}
+                     
+                     <div class="post-preview">
+
+                         <a href="{% url 'blog:blog_detail' id=article.id %}">
+                             <h2 class="post-title">{{article.title}}</h2>
+                             <h3 class="post-subtitle">{{article.description|truncatechars:7}}</h3>
+                         </a>
+                         <p class="post-meta">
+                             Posted by
+                             <a href="#!">Start Bootstrap</a>
+                             on  {{article.created}}
+                         </p>
+                     </div>
+                     <!-- Divider-->
+                     <hr class="my-4" />
+
+                     {% endfor %}
+                    <!-- Post preview-->
+ 
+
+                    
+                    <!-- Pager-->
+                    <div class="d-flex justify-content-end mb-4"><a class="btn btn-primary text-uppercase" href="#!">Older Posts →</a></div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer-->
+
+{% endblock main %}
